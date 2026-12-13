@@ -18,6 +18,11 @@ existing [`work-packages/`](work-packages/) files are read-only historical archi
 
 ## [Unreleased] / [未发布]
 
+### Modularize AuthService into session and throttle mixins / 拆分 AuthService 为会话管理与限流两个独立模块
+
+- Extracted `AuthSessionMixin` (`backend/app/services/auth_sessions.py`) and `AuthThrottleMixin` (`backend/app/services/auth_throttle.py`) from `backend/app/services/auth_service.py` (reducing `auth_service.py` from 1,344 lines to ~870 lines) while keeping public contracts, private method hooks, and transaction boundaries identical, making rate-limit and session-rotation changes easier to review independently.
+- 将 `backend/app/services/auth_service.py`（1,344 行）中的会话生命周期与登录/重认证限流逻辑拆分至 `AuthSessionMixin`（`backend/app/services/auth_sessions.py`）和 `AuthThrottleMixin`（`backend/app/services/auth_throttle.py`），在保持原有对外接口、内部方法名与事务边界完全不变的前提下降低单文件复杂度，便于后续独立评审与维护。
+
 ### Redirect transport dependency advisory / 重定向传输依赖安全公告
 
 - Refresh the locked transitive `follow-redirects` dependency from 1.16.1 to 1.16.2 for GHSA-mrwp-f3q8-3g9p. Add a loopback-only check that custom sensitive headers are stripped from cross-origin redirects for both ordinary and cross-realm arrays. This is a dependency hygiene fix; the upstream advisory does not establish that Axios or this browser application is exploitable.
