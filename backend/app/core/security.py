@@ -10,7 +10,7 @@ from threading import BoundedSemaphore
 
 from argon2.low_level import ARGON2_VERSION, Type, hash_secret_raw
 from pwdlib import PasswordHash
-from pwdlib.exceptions import UnknownHashError
+from pwdlib.exceptions import HashVerificationError, UnknownHashError
 from pwdlib.hashers.bcrypt import BcryptHasher
 
 PASSWORD_MIN_LENGTH = 8
@@ -191,7 +191,7 @@ class PasswordManager:
                     and password_hash.startswith(_BCRYPT_PREFIXES)
                     and self._hasher.verify(plain_password, password_hash)
                 )
-        except (UnknownHashError, ValueError):
+        except (HashVerificationError, UnknownHashError, ValueError):
             return False
 
     def verify_and_update(
@@ -215,7 +215,7 @@ class PasswordManager:
                 ):
                     return True, self._hasher.hash(normalized_password)
                 return False, None
-        except (UnknownHashError, ValueError):
+        except (HashVerificationError, UnknownHashError, ValueError):
             # Stored hashes are untrusted persistence data. A corrupt or unsupported
             # value must behave like an invalid credential, not escape as a 500.
             return False, None
