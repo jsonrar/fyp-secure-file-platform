@@ -1,4 +1,5 @@
 """Session lifecycle, rotation, and snapshot helpers for AuthService."""
+
 from __future__ import annotations
 
 from datetime import datetime, timedelta

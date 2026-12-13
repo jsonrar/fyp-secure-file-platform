@@ -1,4 +1,5 @@
 """Account, IP, and reauthentication throttling helpers for AuthService."""
+
 from __future__ import annotations
 
 import math
