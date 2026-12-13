@@ -55,7 +55,7 @@ browser (AES-192-GCM falls back to `@noble/ciphers` where WebCrypto lacks it, wi
 bytes); AES-256-GCM remains the default. The former
 hard-coded credential and demo-token fallbacks are gone.
 
-Since the "Sealed" redesign (2026-10-05, #176–#182, #188–#195) the whole site shares one style:
+Since the "Sealed" redesign (2026-10-05, #176 to #182, #188 to #195) the whole site shares one style:
 self-hosted Geist type, green only for "verified/sealed" and red only for "changed/dangerous",
 near-white primary buttons in dark mode, a centred page header and one content width, and a
 sidebar on every signed-in page. Public product pages sit beside the authenticated workspace:
@@ -183,7 +183,7 @@ and what to do about it, by priority, is in
    request. It clears the session and returns to sign-in only when renewal cannot succeed.
 3. **Encrypt and upload:** At `/upload`, choose a file and algorithm. The browser generates a
    per-file DEK, performs authenticated encryption locally, and wraps the DEK to the account
-   RSA public key. The server receives ciphertext, public metadata, and wrapped keys—not the
+   RSA public key. The server receives ciphertext, public metadata, and wrapped keys, not the
    plaintext file or plaintext DEK.
 4. **Manage files:** `/files` searches and pages through "My Files" and "Shared with me". Owners can create, rename, and delete folders, move files between them, and take files out of a folder; deleting a folder never deletes its encrypted files. Clicking a row (or its Details button) opens a side panel with the cipher, exact sizes, the ciphertext SHA-256, who can open the file and every action; clicking another row switches it.
    Download first verifies the server-side ciphertext SHA-256, then the browser unwraps the
@@ -540,8 +540,8 @@ npm run build
 
 A third job, `mysql-gate`, provisions a disposable MySQL 8.4 service with verified TLS, runs
 every migration from empty through `0011_must_change_password`, then `alembic current` and
-`alembic check`, then the whole backend suite against it — unit tests plus every MySQL
-integration test, including the multi-connection concurrency and fault-injection suites —
+`alembic check`, then the whole backend suite against it (unit tests plus every MySQL
+integration test, including the multi-connection concurrency and fault-injection suites),
 failing the job if any test is skipped or branch coverage falls below 82%, followed by grant-
 boundary, schema-parity, non-empty-database-refusal, idempotent-resume, concurrent-migration-
 lock, and backup/restore checks. `backend/scripts/mysql_release_gate.sh` exercises the harder
